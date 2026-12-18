@@ -122,9 +122,7 @@ public class DashboardService {
                 .sorted(Map.Entry.comparingByKey())
                 .map(entry -> new MonthlySummary(
                         entry.getKey().toString(),
-                        entry.getValue().income,
-                        entry.getValue().expenses))
-                .toList();
+                        entry.getValue().income, entry.getValue().expenses)).toList();
 
         List<CategorySpending> categorySpending = categoryTotals.entrySet().stream()
                 .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
